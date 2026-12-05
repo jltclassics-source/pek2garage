@@ -184,7 +184,7 @@
 
     .home-hero-brand {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 2rem;
       flex-wrap: wrap;
     }
@@ -195,6 +195,7 @@
       height: auto;
       background: transparent;
       flex-shrink: 0;
+      margin-top: 2.1rem;
     }
 
     .header-top {
@@ -242,6 +243,13 @@
       margin-bottom: 2rem;
     }
     .section-header-text h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
+    .title-with-logo { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .title-logo { width: 118px; height: auto; flex-shrink: 0; margin-top: 0.45rem; background: transparent; }
+    .title-logo.title-logo-detail { width: 84px; margin-top: 0.5rem; }
+    .title-with-logo h1 { line-height: 1.1; }
+    @media (max-width: 860px) { .title-logo { width: 84px; } }
+    .brand-text { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-main); }
+    .brand-text span { color: var(--accent); }
     .section-header-text p { color: var(--text-muted); max-width: 650px; }
 
     /* Filtres */
@@ -483,7 +491,7 @@
 
     @media (max-width: 860px) {
       .detail-grid, .checkout-grid, .form-row { grid-template-columns: 1fr; }
-      .home-hero-logo { width: 200px; }
+      .home-hero-logo { width: 200px; margin-top: 0; }
     }
   </style>
 </head>
@@ -495,8 +503,8 @@
 
   <header class="navbar">
     <div class="container nav-content">
-      <button type="button" class="brand" id="nav-logo">
-        <img id="header-logo-img" alt="PEK2 GARAGE" class="site-logo" />
+      <button type="button" class="brand" id="nav-logo" title="Retour à l'accueil">
+        <span class="brand-text">PEK2 <span>GARAGE</span></span>
       </button>
 
       <nav class="nav-links">
@@ -530,7 +538,6 @@
   <script>
     var LOGO_SRC = "logo.png";
 
-    document.getElementById("header-logo-img").src = LOGO_SRC;
     document.getElementById("footer-logo-img").src = LOGO_SRC;
 
     var UI_STRINGS = {
@@ -945,10 +952,10 @@
         : venteMotos.filter(function(m) { return m.marque === state.brandFilter; });
 
       var html = '<div class="container"><div class="section-header">' +
-        '<div class="section-header-text">' +
+        '<div class="section-header-text"><div class="title-with-logo"><img src="' + LOGO_SRC + '" alt="PEK2 GARAGE" class="title-logo" /><div>' +
         '<h1>' + (isFr ? "Espace Vente — Motos" : "For Sale — Motorcycles") + '</h1>' +
         '<p>' + (isFr ? "Machines révisées à l’atelier pek2garage et disponibles à la vente." : "Machines serviced at the pek2garage workshop and available for purchase.") + '</p>' +
-        '</div>' +
+        '</div></div></div>' +
         '</div><div class="filters">';
 
       for (var i = 0; i < MARQUES.length; i++) {
@@ -990,10 +997,10 @@
         : "OEM, NOS or restored parts. Shipping fees (France or International) are automatically calculated at checkout.";
 
       var html = '<div class="container"><div class="section-header">' +
-        '<div class="section-header-text">' +
+        '<div class="section-header-text"><div class="title-with-logo"><img src="' + LOGO_SRC + '" alt="PEK2 GARAGE" class="title-logo" /><div>' +
         '<h1>' + (isFr ? "Espace Vente — Pièces détachées" : "For Sale — Spare Parts") + '</h1>' +
         '<p>' + subText + '</p>' +
-        '</div>' +
+        '</div></div></div>' +
         '</div><div class="filters-panel">' +
         '<div class="filter-group"><span class="filter-label">' + (isFr ? "Marque :" : "Brand:") + '</span><div class="filters">';
 
@@ -1057,8 +1064,8 @@ html += '<article class="card">' +
       } else {
         html += '<p style="font-size:.85rem;color:var(--text-muted);margin-top:.4rem;">' + (isFr ? "Une seule photo pour cette pièce — ajoutez-en d’autres dans l’admin (glisser-déposer) pour montrer les différents angles." : "Only one photo for this part — add more in the admin (drag & drop) to show different angles.") + '</p>';
       }
-      html += '</div><div><div class="card-meta">' + piece.marque + ' • ' + tCat(piece.categorie) + '</div>' +
-        '<h1 style="font-size: 2rem; line-height: 1.2; margin-bottom: 0.75rem;">' + piece.titre[state.lang] + '</h1>' +
+      html += '</div><div><div class="card-meta">' + piece.marque + ' • ' + tCat(piece.categorie) + '</div><div class="title-with-logo"><img src="' + LOGO_SRC + '" alt="PEK2 GARAGE" class="title-logo title-logo-detail" /><div>' +
+        '<h1 style="font-size: 2rem; line-height: 1.1; margin-bottom: 0.75rem;">' + piece.titre[state.lang] + '</h1></div></div>' +
         '<div class="detail-sale-price">' + piece.prix + ' €</div>' +
         '<p style="color: var(--text-muted);">' + (isFr ? "Modèle(s) :" : "Fits:") + ' ' + piece.compatibleAvec + '</p>' +
         '<div class="specs-box"><h3>' + (isFr ? "Détails" : "Details") + '</h3>' +
@@ -1103,7 +1110,7 @@ html += '<article class="card">' +
         '<div class="container" style="padding-top: 2rem;">' +
         '<button type="button" class="back-btn" id="btn-back-pieces">← ' + (isFr ? "Retour au catalogue pièces" : "Back to spare parts") + '</button>' +
         '<div class="section-header" style="padding-top: 0.5rem;">' +
-        '<div class="section-header-text"><h1>' + (isFr ? "Paiement de votre pièce" : "Part Checkout") + '</h1><p>' + subHead + '</p></div>' +
+        '<div class="section-header-text"><div class="title-with-logo"><img src="' + LOGO_SRC + '" alt="PEK2 GARAGE" class="title-logo" /><div><h1>' + (isFr ? "Paiement de votre pièce" : "Part Checkout") + '</h1><p>' + subHead + '</p></div></div></div>' +
         '</div>' +
         '<div class="checkout-grid"><div class="checkout-box"><div id="checkout-success" class="alert-success" style="display: none;"></div>' +
         '<form id="checkout-form">' +
@@ -1252,8 +1259,8 @@ html += '<article class="card">' +
         html += '</div>';
       }
 
-      html += '</div><div><div class="card-meta">' + moto.marque + ' • ' + moto.annee + '</div>' +
-        '<h1 style="font-size: 2.1rem; line-height: 1.2; margin-bottom: 0.75rem;">' + moto.titre + '</h1>' +
+      html += '</div><div><div class="card-meta">' + moto.marque + ' • ' + moto.annee + '</div><div class="title-with-logo"><img src="' + LOGO_SRC + '" alt="PEK2 GARAGE" class="title-logo title-logo-detail" /><div>' +
+        '<h1 style="font-size: 2.1rem; line-height: 1.1; margin-bottom: 0.75rem;">' + moto.titre + '</h1></div></div>' +
         (isSale ? '<div class="detail-sale-price">' + moto.prix.toLocaleString("fr-FR") + ' €</div>' : '') +
         '<p style="color: var(--text-muted);">' + moto.descriptionCourte[state.lang] + '</p>' +
         '<div class="specs-box"><h3>' + (isFr ? "Fiche technique" : "Technical Specifications") + '</h3>' +
@@ -1347,10 +1354,10 @@ html += '<article class="card">' +
 
       root.innerHTML =
         '<div class="container"><div class="section-header">' +
-        '<div class="section-header-text">' +
+        '<div class="section-header-text"><div class="title-with-logo"><img src="' + LOGO_SRC + '" alt="PEK2 GARAGE" class="title-logo" /><div>' +
         '<h1>' + (isFr ? "Contacter pek2garage" : "Contact pek2garage") + '</h1>' +
         '<p>' + subText + '</p>' +
-        '</div>' +
+        '</div></div></div>' +
         '</div><div class="contact-wrapper">' +
         '<div class="alert-success" id="contact-success" style="display:none;">' +
         (isFr ? "Message simulé avec succès ! Sur le site final, il sera transmis directement sur votre boîte e-mail." : "Demo message sent! On the live website, this goes straight to your inbox.") +
