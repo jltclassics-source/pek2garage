@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEK2 GARAGE — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0d0f;--card:#15171c;--border:#2a2e38;--text:#f3f4f6;--muted:#9ca3af;--accent:#c1f205}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;padding:2rem 1rem;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto}h1{font-family:'Chakra Petch';text-transform:uppercase}
+.muted{color:var(--muted)} .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.2rem;margin:1rem 0}
+input,textarea,select{width:100%;padding:.7rem;background:#0c0d0f;border:1px solid var(--border);border-radius:4px;color:var(--text);margin:.3rem 0 1rem;font-family:inherit}
+label{font-size:.85rem;font-weight:600} button{background:var(--accent);border:none;padding:.7rem 1.2rem;border-radius:4px;font-weight:700;cursor:pointer}
+.btn2{background:#1e2128;color:#fff;border:1px solid var(--border)} .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.moto{border:1px solid var(--border);border-radius:6px;padding:1rem;margin:.8rem 0;background:#0c0d0f}
+.hide{display:none} .warn{background:#2a1a1a;border:1px solid #ef4444;padding:1rem;border-radius:6px;margin:1rem 0}
+</style></head>
+<body><div class="wrap">
+<h1>PEK2 GARAGE — Admin</h1><p class="muted">Page cachée, non liée dans le menu. Ne partage pas ce lien.</p>
+<div id="login" class="card"><h2>Connexion atelier</h2><p class="muted">Entre ton code atelier pour modifier le site.</p>
+<label>Code</label><input id="pin" type="password" placeholder="Code atelier"><button onclick="login()">Entrer</button><p id="login-err" class="muted"></p></div>
+<div id="app" class="hide">
+<div class="warn">⚠️ <b>Comment ça marche :</b> 1) Tu modifies ici → 2) Tu cliques sur <b>Exporter le nouvel index.html</b> → 3) Tu remplaces l'ancien <b>index.html</b> sur GitHub (drag & drop comme tout à l'heure) → 4) Ton site se met à jour en 1-2 min. Tes modifications ne sont pas en direct tant que tu n'as pas re-uploadé le fichier.</div>
+<div class="card"><h2>1. Charger le site actuel</h2><p class="muted">L'admin lit ton index.html actuel pour récupérer les motos et pièces.</p><button onclick="loadSite()">Charger index.html</button> <span id="load-status"></span></div>
+<div class="card"><h2>2. Motos</h2><div id="motos"></div><button class="btn2" onclick="addMoto()">+ Ajouter une moto</button></div>
+<div class="card"><h2>3. Exporter</h2><p class="muted">Télécharge le nouveau fichier et remplace-le sur GitHub.</p><button onclick="exportSite()">⬇ Exporter le nouvel index.html</button><p id="export-status"></p></div>
+<button class="btn2" onclick="logout()">Déconnexion</button>
+</div></div>
+<script>
+let originalHtml="", motos=[], pieces=[];
+function login(){ const v=document.getElementById('pin').value.trim(); if(v==="2026"){ document.getElementById('login').classList.add('hide'); document.getElementById('app').classList.remove('hide'); } else document.getElementById('login-err').textContent="Code incorrect."; }
+function logout(){ location.reload(); }
+async function loadSite(){ try{ const r=await fetch('index.html'); originalHtml=await r.text(); document.getElementById('load-status').textContent="✅ index.html chargé ("+originalHtml.length+" caractères)"; parseMotos(); }catch(e){ document.getElementById('load-status').textContent="❌ Impossible de charger index.html — ouvre admin.html à côté de index.html, sur le même site."; } }
+function parseMotos(){ const m=originalHtml.match(/var MOTOS = (\[[\s\S]*?\n      \]);/); if(!m){ document.getElementById('motos').innerHTML="<p>Impossible de trouver les motos dans index.html</p>"; return; } try{ motos=eval(m[1]); }catch(e){ motos=[]; } renderMotos(); }
+function renderMotos(){ document.getElementById('motos').innerHTML=motos.map((mo,i)=>`<div class="moto"><b>${mo.titre||''}</b> — ${mo.marque||''} ${mo.annee||''}<label>Titre</label><input value="${(mo.titre||'').replace(/"/g,'&quot;')}" onchange="motos[${i}].titre=this.value"><div class="row"><div><label>Marque</label><input value="${mo.marque||''}" onchange="motos[${i}].marque=this.value"></div><div><label>Année</label><input type="number" value="${mo.annee||''}" onchange="motos[${i}].annee=parseInt(this.value)"></div></div><div class="row"><div><label>Statut</label><select onchange="motos[${i}].statut=this.value"><option value="collection" ${mo.statut==='collection'?'selected':''}>Collection</option><option value="vente" ${mo.statut==='vente'?'selected':''}>À vendre</option><option value="vendu" ${mo.statut==='vendu'?'selected':''}>Vendu</option></select></div><div><label>Photo principale (URL)</label><input value="${mo.imagePrincipale||''}" onchange="motos[${i}].imagePrincipale=this.value"></div></div><label>Description courte FR</label><textarea onchange="motos[${i}].descriptionCourte.fr=this.value">${(mo.descriptionCourte&&mo.descriptionCourte.fr)||''}</textarea><button class="btn2" onclick="motos.splice(${i},1);renderMotos()">Supprimer cette moto</button></div>`).join('')||"<p>Aucune moto.</p>"; }
+function addMoto(){ motos.push({id:"nouvelle-"+Date.now(),titre:"Nouvelle moto",marque:"Honda",annee:2026,statut:"collection",imagePrincipale:"",descriptionCourte:{fr:"",en:""}}); renderMotos(); }
+function exportSite(){ if(!originalHtml){ alert("Charge d'abord index.html"); return; } let out=originalHtml; const newMotosJS="var MOTOS = "+JSON.stringify(motos,null,2)+";"; out=out.replace(/var MOTOS = \[[\s\S]*?\n      \];/, newMotosJS); const blob=new Blob([out],{type:"text/html"}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="index.html"; a.click(); document.getElementById('export-status').textContent="✅ Fichier téléchargé — remplace-le sur GitHub."; }
+</script></body></html>
