@@ -1,36 +1,72 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PEK2 GARAGE — Admin</title>
+<title>PEK2 GARAGE — Admin V2</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c0d0f;--card:#15171c;--border:#2a2e38;--text:#f3f4f6;--muted:#9ca3af;--accent:#c1f205}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;padding:2rem 1rem;line-height:1.5}
-.wrap{max-width:980px;margin:0 auto}h1{font-family:'Chakra Petch';text-transform:uppercase}
-.muted{color:var(--muted)} .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.2rem;margin:1rem 0}
-input,textarea,select{width:100%;padding:.7rem;background:#0c0d0f;border:1px solid var(--border);border-radius:4px;color:var(--text);margin:.3rem 0 1rem;font-family:inherit}
-label{font-size:.85rem;font-weight:600} button{background:var(--accent);border:none;padding:.7rem 1.2rem;border-radius:4px;font-weight:700;cursor:pointer}
-.btn2{background:#1e2128;color:#fff;border:1px solid var(--border)} .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.moto{border:1px solid var(--border);border-radius:6px;padding:1rem;margin:.8rem 0;background:#0c0d0f}
-.hide{display:none} .warn{background:#2a1a1a;border:1px solid #ef4444;padding:1rem;border-radius:6px;margin:1rem 0}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;padding:1.5rem 1rem;line-height:1.5}
+.wrap{max-width:1020px;margin:0 auto}h1{font-family:'Chakra Petch';text-transform:uppercase;font-size:1.6rem}
+.muted{color:var(--muted);font-size:.9rem}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin:1rem 0}
+input,textarea,select{width:100%;padding:.65rem;background:#0c0d0f;border:1px solid var(--border);border-radius:5px;color:var(--text);margin:.25rem 0 .9rem;font-family:inherit}
+label{font-size:.82rem;font-weight:600} button{background:var(--accent);border:none;padding:.65rem 1.1rem;border-radius:5px;font-weight:700;cursor:pointer;color:#111}
+.btn2{background:#1e2128;color:#fff;border:1px solid var(--border)} .btn-red{background:#ef4444;color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem}
+.moto,.piece{border:1px solid var(--border);border-radius:8px;padding:1rem;margin:.9rem 0;background:#0c0d0f}
+.hide{display:none}.warn{background:#2a1a1a;border:1px solid #ef4444;padding:1rem;border-radius:8px;margin:1rem 0}
+.tabs{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}.tabs button{background:#1e2128;color:#fff;border:1px solid var(--border)}.tabs button.active{background:var(--accent);color:#111}
+.thumb{width:100%;height:150px;object-fit:cover;border-radius:6px;border:1px solid var(--border);background:#222}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.gal-item{border:1px solid var(--border);border-radius:6px;padding:.5rem;background:#15171c}
+.badge{display:inline-block;background:#c1f205;color:#111;padding:.1rem .5rem;border-radius:99px;font-size:.75rem;font-weight:700}
+details{margin:.5rem 0} summary{cursor:pointer;font-weight:700;padding:.5rem 0}
 </style></head>
 <body><div class="wrap">
-<h1>PEK2 GARAGE — Admin</h1><p class="muted">Page cachée, non liée dans le menu. Ne partage pas ce lien.</p>
-<div id="login" class="card"><h2>Connexion atelier</h2><p class="muted">Entre ton code atelier pour modifier le site.</p>
-<label>Code</label><input id="pin" type="password" placeholder="Code atelier"><button onclick="login()">Entrer</button><p id="login-err" class="muted"></p></div>
+<h1>PEK2 GARAGE — Admin V2</h1><p class="muted">Page cachée • Ne pas lier dans le menu • Code : 8002</p>
+<div id="login" class="card"><h2>Connexion atelier</h2><label>Code</label><input id="pin" type="password" placeholder="Code atelier"><button onclick="login()">Entrer</button><p id="login-err" class="muted"></p></div>
 <div id="app" class="hide">
-<div class="warn">⚠️ <b>Comment ça marche :</b> 1) Tu modifies ici → 2) Tu cliques sur <b>Exporter le nouvel index.html</b> → 3) Tu remplaces l'ancien <b>index.html</b> sur GitHub (drag & drop comme tout à l'heure) → 4) Ton site se met à jour en 1-2 min. Tes modifications ne sont pas en direct tant que tu n'as pas re-uploadé le fichier.</div>
-<div class="card"><h2>1. Charger le site actuel</h2><p class="muted">L'admin lit ton index.html actuel pour récupérer les motos et pièces.</p><button onclick="loadSite()">Charger index.html</button> <span id="load-status"></span></div>
-<div class="card"><h2>2. Motos</h2><div id="motos"></div><button class="btn2" onclick="addMoto()">+ Ajouter une moto</button></div>
-<div class="card"><h2>3. Exporter</h2><p class="muted">Télécharge le nouveau fichier et remplace-le sur GitHub.</p><button onclick="exportSite()">⬇ Exporter le nouvel index.html</button><p id="export-status"></p></div>
-<button class="btn2" onclick="logout()">Déconnexion</button>
+<div class="warn">⚠️ <b>Mode d'emploi :</b> 1) Charger index.html → 2) Modifier motos / pièces / galeries → 3) Exporter → 4) Remplacer <b>index.html</b> sur GitHub. Sans l'export + re-upload, les visiteurs ne voient rien.</div>
+<div class="card"><h2>1. Charger le site</h2><button onclick="loadSite()">Charger index.html</button> <span id="load-status"></span><p class="muted">Astuce : ouvre Admin.html sur ton site (pek2garage.fr/Admin.html), pas en local, pour que le chargement marche.</p></div>
+<div class="tabs"><button id="tab-motos" class="active" onclick="showTab('motos')">🏍 Motos (<span id="count-motos">0</span>)</button><button id="tab-pieces" onclick="showTab('pieces')">🔧 Pièces (<span id="count-pieces">0</span>)</button><button id="tab-export" onclick="showTab('export')">⬇ Exporter</button></div>
+<div id="panel-motos" class="card"><h2>Motos — Collection</h2><div id="motos"></div><button onclick="addMoto()">+ Créer une moto</button> <button class="btn2" onclick="addMoto(true)">⧉ Dupliquer la 1ère moto</button></div>
+<div id="panel-pieces" class="card hide"><h2>Pièces détachées</h2><div id="pieces"></div><button onclick="addPiece()">+ Créer une pièce</button></div>
+<div id="panel-export" class="card hide"><h2>Exporter</h2><p class="muted">Vérifie que tout est bon, puis exporte et remplace index.html sur GitHub.</p><button onclick="exportSite()">⬇ Exporter le nouvel index.html</button><p id="export-status"></p></div>
+<button class="btn2" onclick="location.reload()">Déconnexion</button>
 </div></div>
 <script>
 let originalHtml="", motos=[], pieces=[];
-function login(){ const v=document.getElementById('pin').value.trim(); if(v==="2026"){ document.getElementById('login').classList.add('hide'); document.getElementById('app').classList.remove('hide'); } else document.getElementById('login-err').textContent="Code incorrect."; }
-function logout(){ location.reload(); }
-async function loadSite(){ try{ const r=await fetch('index.html'); originalHtml=await r.text(); document.getElementById('load-status').textContent="✅ index.html chargé ("+originalHtml.length+" caractères)"; parseMotos(); }catch(e){ document.getElementById('load-status').textContent="❌ Impossible de charger index.html — ouvre admin.html à côté de index.html, sur le même site."; } }
-function parseMotos(){ const m=originalHtml.match(/var MOTOS = (\[[\s\S]*?\n      \]);/); if(!m){ document.getElementById('motos').innerHTML="<p>Impossible de trouver les motos dans index.html</p>"; return; } try{ motos=eval(m[1]); }catch(e){ motos=[]; } renderMotos(); }
-function renderMotos(){ document.getElementById('motos').innerHTML=motos.map((mo,i)=>`<div class="moto"><b>${mo.titre||''}</b> — ${mo.marque||''} ${mo.annee||''}<label>Titre</label><input value="${(mo.titre||'').replace(/"/g,'&quot;')}" onchange="motos[${i}].titre=this.value"><div class="row"><div><label>Marque</label><input value="${mo.marque||''}" onchange="motos[${i}].marque=this.value"></div><div><label>Année</label><input type="number" value="${mo.annee||''}" onchange="motos[${i}].annee=parseInt(this.value)"></div></div><div class="row"><div><label>Statut</label><select onchange="motos[${i}].statut=this.value"><option value="collection" ${mo.statut==='collection'?'selected':''}>Collection</option><option value="vente" ${mo.statut==='vente'?'selected':''}>À vendre</option><option value="vendu" ${mo.statut==='vendu'?'selected':''}>Vendu</option></select></div><div><label>Photo principale (URL)</label><input value="${mo.imagePrincipale||''}" onchange="motos[${i}].imagePrincipale=this.value"></div></div><label>Description courte FR</label><textarea onchange="motos[${i}].descriptionCourte.fr=this.value">${(mo.descriptionCourte&&mo.descriptionCourte.fr)||''}</textarea><button class="btn2" onclick="motos.splice(${i},1);renderMotos()">Supprimer cette moto</button></div>`).join('')||"<p>Aucune moto.</p>"; }
-function addMoto(){ motos.push({id:"nouvelle-"+Date.now(),titre:"Nouvelle moto",marque:"Honda",annee:2026,statut:"collection",imagePrincipale:"",descriptionCourte:{fr:"",en:""}}); renderMotos(); }
-function exportSite(){ if(!originalHtml){ alert("Charge d'abord index.html"); return; } let out=originalHtml; const newMotosJS="var MOTOS = "+JSON.stringify(motos,null,2)+";"; out=out.replace(/var MOTOS = \[[\s\S]*?\n      \];/, newMotosJS); const blob=new Blob([out],{type:"text/html"}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="index.html"; a.click(); document.getElementById('export-status').textContent="✅ Fichier téléchargé — remplace-le sur GitHub."; }
+function login(){ if(document.getElementById('pin').value.trim()==="8002"){ document.getElementById('login').classList.add('hide'); document.getElementById('app').classList.remove('hide'); } else document.getElementById('login-err').textContent="Code incorrect."; }
+function showTab(n){ ['motos','pieces','export'].forEach(k=>{ document.getElementById('panel-'+k).classList.toggle('hide',k!==n); document.getElementById('tab-'+k).classList.toggle('active',k===n); }); }
+async function loadSite(){ try{ const r=await fetch('index.html'); originalHtml=await r.text(); document.getElementById('load-status').textContent="✅ Chargé ("+originalHtml.length+" caractères)"; parseAll(); }catch(e){ document.getElementById('load-status').textContent="❌ Ouvre Admin.html sur pek2garage.fr/Admin.html, pas en fichier local."; } }
+function parseAll(){ try{ const m=originalHtml.match(/var MOTOS = (\[[\s\S]*?\n      \]);/); motos=m?eval(m[1]):[]; }catch(e){ motos=[]; } try{ const p=originalHtml.match(/var PIECES = (\[[\s\S]*?\n    \]);/); pieces=p?eval(p[1]):[]; }catch(e){ pieces=[]; } document.getElementById('count-motos').textContent=motos.length; document.getElementById('count-pieces').textContent=pieces.length; renderMotos(); renderPieces(); }
+function esc(s){ return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function renderMotos(){ document.getElementById('motos').innerHTML=motos.map((mo,i)=>`
+<div class="moto"><div style="display:flex;justify-content:space-between;gap:1rem"><b>${esc(mo.titre)} </b><span class="badge">${esc(mo.statut||'')}</span></div><p class="muted">${esc(mo.marque)} • ${mo.annee||''} • ID: ${esc(mo.id)}</p>
+<img class="thumb" src="${esc(mo.imagePrincipale)}" onerror="this.style.opacity=.3">
+<div class="row"><div><label>Titre</label><input value="${esc(mo.titre)}" onchange="motos[${i}].titre=this.value"></div><div><label>ID (ne pas changer si déjà en ligne, sinon liens cassés)</label><input value="${esc(mo.id)}" onchange="motos[${i}].id=this.value"></div></div>
+<div class="row3"><div><label>Marque</label><input value="${esc(mo.marque)}" onchange="motos[${i}].marque=this.value"></div><div><label>Année</label><input type="number" value="${mo.annee||''}" onchange="motos[${i}].annee=parseInt(this.value)"></div><div><label>Statut</label><select onchange="motos[${i}].statut=this.value"><option value="collection" ${mo.statut==='collection'?'selected':''}>Collection</option><option value="vente" ${mo.statut==='vente'?'selected':''}>À vendre</option><option value="vendu" ${mo.statut==='vendu'?'selected':''}>Vendu</option></select></div></div>
+<div class="row3"><div><label>Cylindrée</label><input value="${esc(mo.cylindree)}" onchange="motos[${i}].cylindree=this.value"></div><div><label>Puissance</label><input value="${esc(mo.puissance)}" onchange="motos[${i}].puissance=this.value"></div><div><label>Kilométrage</label><input value="${esc(mo.kilometrage)}" onchange="motos[${i}].kilometrage=this.value"></div></div>
+<label>Photo principale (URL)</label><input value="${esc(mo.imagePrincipale)}" onchange="motos[${i}].imagePrincipale=this.value;renderMotos()">
+<label>Note atelier FR</label><input value="${esc(mo.noteAtelier&&mo.noteAtelier.fr)}" onchange="motos[${i}].noteAtelier.fr=this.value">
+<label>Note atelier EN</label><input value="${esc(mo.noteAtelier&&mo.noteAtelier.en)}" onchange="motos[${i}].noteAtelier.en=this.value">
+<label>Description courte FR</label><textarea onchange="motos[${i}].descriptionCourte.fr=this.value">${esc(mo.descriptionCourte&&mo.descriptionCourte.fr)}</textarea>
+<label>Description courte EN</label><textarea onchange="motos[${i}].descriptionCourte.en=this.value">${esc(mo.descriptionCourte&&mo.descriptionCourte.en)}</textarea>
+<details><summary>📖 Histoire / Restauration (cliquer pour ouvrir)</summary><label>Histoire FR (HTML autorisé)</label><textarea rows="6" onchange="motos[${i}].histoire.fr=this.value">${esc(mo.histoire&&mo.histoire.fr)}</textarea><label>Histoire EN</label><textarea rows="6" onchange="motos[${i}].histoire.en=this.value">${esc(mo.histoire&&mo.histoire.en)}</textarea></details>
+<details open><summary>🖼️ Galerie — ${(mo.galerie||[]).length} photo(s) — ajouter / supprimer / définir comme principale</summary>
+<div class="gal">${(mo.galerie||[]).map((g,j)=>`<div class="gal-item"><img class="thumb" src="${esc(g)}" onerror="this.style.opacity=.3"><input value="${esc(g)}" onchange="motos[${i}].galerie[${j}]=this.value"><button class="btn2" onclick="motos[${i}].imagePrincipale=motos[${i}].galerie[${j}];renderMotos()">⭐ Principale</button> <button class="btn-red" onclick="motos[${i}].galerie.splice(${j},1);renderMotos()">🗑 Supprimer</button></div>`).join('')}</div>
+<div style="display:flex;gap:.5rem;margin-top:.7rem"><input id="newgal-${i}" placeholder="Coller une URL d'image (Unsplash, ou lien de ta photo)"><button onclick="addPhoto(${i})">+ Ajouter photo</button></div><p class="muted">Pour ajouter une photo : colle son URL puis clique sur Ajouter. Pour supprimer une galerie entière : supprime toutes les photos une par une.</p>
+</details>
+<div style="display:flex;gap:.5rem;margin-top:1rem"><button class="btn2" onclick="duplicateMoto(${i})">⧉ Dupliquer</button><button class="btn-red" onclick="if(confirm('Supprimer ${esc(mo.titre)} ?')){motos.splice(${i},1);renderMotos()}">🗑 Supprimer la moto</button></div>
+</div>`).join('')||"<p>Aucune moto. Charge index.html.</p>"; }
+function addPhoto(i){ const v=document.getElementById('newgal-'+i).value.trim(); if(!v) return alert("Colle une URL d'image"); if(!motos[i].galerie) motos[i].galerie=[]; motos[i].galerie.push(v); if(!motos[i].imagePrincipale) motos[i].imagePrincipale=v; renderMotos(); }
+function addMoto(dup){ if(dup && motos.length){ const c=JSON.parse(JSON.stringify(motos[0])); c.id="copie-"+Date.now(); c.titre=c.titre+" (copie)"; motos.push(c); } else { motos.push({id:"moto-"+Date.now(),titre:"Nouvelle moto",marque:"Honda",annee:2026,cylindree:"",puissance:"",kilometrage:"",statut:"collection",noteAtelier:{fr:"",en:""},imagePrincipale:"",galerie:[],descriptionCourte:{fr:"",en:""},histoire:{fr:"<p></p>",en:"<p></p>"}}); } renderMotos(); document.getElementById('count-motos').textContent=motos.length; }
+function duplicateMoto(i){ const c=JSON.parse(JSON.stringify(motos[i])); c.id=c.id+"-copie-"+Date.now(); c.titre=c.titre+" (copie)"; motos.push(c); renderMotos(); }
+function renderPieces(){ document.getElementById('pieces').innerHTML=pieces.map((p,i)=>`
+<div class="piece"><b>${esc(p.titre&&p.titre.fr)}</b> — ${p.prix||''} € • ${esc(p.categorie)}<br><img class="thumb" src="${esc(p.imagePrincipale)}" onerror="this.style.opacity=.3">
+<div class="row"><div><label>Titre FR</label><input value="${esc(p.titre&&p.titre.fr)}" onchange="pieces[${i}].titre.fr=this.value"></div><div><label>Titre EN</label><input value="${esc(p.titre&&p.titre.en)}" onchange="pieces[${i}].titre.en=this.value"></div></div>
+<div class="row3"><div><label>Marque</label><input value="${esc(p.marque)}" onchange="pieces[${i}].marque=this.value"></div><div><label>Catégorie</label><select onchange="pieces[${i}].categorie=this.value"><option ${p.categorie==='Moteur'?'selected':''}>Moteur</option><option ${p.categorie==='Carrosserie'?'selected':''}>Carrosserie</option><option ${p.categorie==='Partie-cycle'?'selected':''}>Partie-cycle</option><option ${p.categorie==='Électricité'?'selected':''}>Électricité</option><option ${p.categorie==='Autre'?'selected':''}>Autre</option></select></div><div><label>Prix (€)</label><input type="number" value="${p.prix||''}" onchange="pieces[${i}].prix=parseFloat(this.value)"></div></div>
+<div class="row"><div><label>Compatible avec</label><input value="${esc(p.compatibleAvec)}" onchange="pieces[${i}].compatibleAvec=this.value"></div><div><label>État FR</label><input value="${esc(p.etat&&p.etat.fr)}" onchange="pieces[${i}].etat.fr=this.value"></div></div>
+<div class="row"><div><label>Port France (€)</label><input type="number" value="${p.portFrance||''}" onchange="pieces[${i}].portFrance=parseFloat(this.value)"></div><div><label>Port Étranger (€)</label><input type="number" value="${p.portEtranger||''}" onchange="pieces[${i}].portEtranger=parseFloat(this.value)"></div></div>
+<label>Photo principale (URL)</label><input value="${esc(p.imagePrincipale)}" onchange="pieces[${i}].imagePrincipale=this.value;renderPieces()">
+<button class="btn-red" onclick="if(confirm('Supprimer cette pièce ?')){pieces.splice(${i},1);renderPieces()}">🗑 Supprimer la pièce</button></div>`).join('')||"<p>Aucune pièce.</p>"; }
+function addPiece(){ pieces.push({id:"piece-"+Date.now(),titre:{fr:"Nouvelle pièce",en:"New part"},marque:"Honda",categorie:"Moteur",compatibleAvec:"",etat:{fr:"Très bon état",en:"Very good condition"},prix:0,portFrance:0,portEtranger:0,imagePrincipale:""}); renderPieces(); document.getElementById('count-pieces').textContent=pieces.length; }
+function exportSite(){ if(!originalHtml){ alert("Charge d'abord index.html"); return; } let out=originalHtml; const newMotos="var MOTOS = "+JSON.stringify(motos,null,2)+";"; out=out.replace(/var MOTOS = \[[\s\S]*?\n      \];/, newMotos); const newPieces="var PIECES = "+JSON.stringify(pieces,null,2)+";"; out=out.replace(/var PIECES = \[[\s\S]*?\n    \];/, newPieces); const blob=new Blob([out],{type:"text/html"}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="index.html"; a.click(); document.getElementById('export-status').textContent="✅ Fichier téléchargé — remplace-le sur GitHub."; }
 </script></body></html>
