@@ -706,7 +706,8 @@
         prix: 480,
         portFrance: 14,
         portEtranger: 32,
-        imagePrincipale: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80"
+        imagePrincipale: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80",
+        galerie: ["https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80"]
       },
       {
         id: "reservoir-xt",
@@ -718,7 +719,8 @@
         prix: 390,
         portFrance: 22,
         portEtranger: 55,
-        imagePrincipale: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
+        imagePrincipale: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+        galerie: ["https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"]
       },
       {
         id: "amortisseurs-ohlins",
@@ -730,7 +732,8 @@
         prix: 520,
         portFrance: 12,
         portEtranger: 28,
-        imagePrincipale: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80"
+        imagePrincipale: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80",
+        galerie: ["https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80"]
       },
       {
         id: "faisceau-gt750",
@@ -742,7 +745,8 @@
         prix: 165,
         portFrance: 8,
         portEtranger: 18,
-        imagePrincipale: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+        imagePrincipale: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+        galerie: ["https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"]
       },
       {
         id: "phare-chrome",
@@ -754,7 +758,8 @@
         prix: 85,
         portFrance: 9,
         portEtranger: 20,
-        imagePrincipale: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=800&q=80"
+        imagePrincipale: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=800&q=80",
+        galerie: ["https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=800&q=80"]
       }
     ];
 
@@ -1010,19 +1015,76 @@
           ? "+ " + piece.portFrance + " € port FR / " + piece.portEtranger + " € Étranger"
           : "+ €" + piece.portFrance + " FR / €" + piece.portEtranger + " Intl. shipping";
 
-        html += '<article class="card">' +
-          '<div class="card-img-wrapper" style="cursor: default;">' +
+        var pPhotos = piece.galerie && piece.galerie.length ? piece.galerie : [piece.imagePrincipale];
+        var pThumbs = '';
+html += '<article class="card">' +
+          '<div class="card-img-wrapper" data-openpiece="' + piece.id + '" style="cursor:pointer;" title="' + (isFr ? "Cliquez pour voir la galerie" : "Click to view gallery") + '">' +
           '<img src="' + piece.imagePrincipale + '" alt="' + piece.titre[state.lang] + '" />' +
-          '<span class="badge badge-sale">' + piece.etat[state.lang] + '</span></div>' +
+          '<span class="badge badge-sale">' + piece.etat[state.lang] + '</span>' + (pPhotos.length > 1 ? '<span class="badge" style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.7);color:#fff;">📷 ' + pPhotos.length + ' photos</span>' : '') + '</div>' +
+          (pThumbs ? '<div style="display:flex;gap:.4rem;padding:.5rem .8rem 0;flex-wrap:wrap;"><span style="font-size:.75rem;color:var(--text-muted);width:100%;">Voir sous différents angles — cliquez sur une miniature :</span>' + pThumbs + '</div>' : '') +
           '<div class="card-body"><div class="card-meta">' + piece.marque + ' • ' + tCat(piece.categorie) + '</div>' +
           '<h3 class="card-title" style="cursor: default;">' + piece.titre[state.lang] + '</h3>' +
           '<p class="card-desc">' + (isFr ? "Modèle(s) :" : "Fits:") + ' ' + piece.compatibleAvec + '</p>' +
           '<div class="card-footer"><div><div class="price">' + piece.prix + ' €</div>' +
           '<div class="shipping-hint">' + shipHint + '</div></div>' +
-          '<button type="button" class="btn btn-primary" data-buypiece="' + piece.id + '">' + (isFr ? "Acheter" : "Buy now") + '</button></div></div></article>';
+          '<div style="display:flex;gap:.5rem;"><button type="button" class="btn btn-secondary" data-openpiece="' + piece.id + '">' + (isFr ? "📷 Voir les photos" : "📷 View photos") + '</button>' +
+          '<button type="button" class="btn btn-primary" data-buypiece="' + piece.id + '">' + (isFr ? "Acheter" : "Buy now") + '</button></div></div></div></article>';
       }
       html += '</div></div>';
       root.innerHTML = html;
+    }
+
+    function renderPieceDetail() {
+      var isFr = state.lang === "fr";
+      var piece = PIECES.filter(function(p) { return p.id === state.selectedPieceId; })[0] || PIECES[0];
+      var photos = piece.galerie && piece.galerie.length ? piece.galerie : [piece.imagePrincipale];
+      var html = '<div class="container detail-page">' +
+        '<div class="detail-top-bar">' +
+        '<button type="button" class="back-btn" style="margin-bottom:0;" id="btn-back-piece-detail">← ' + (isFr ? "Retour au catalogue pièces" : "Back to spare parts") + '</button>' +
+        '</div>' +
+        '<div class="detail-grid"><div><div class="main-photo-box">' +
+        '<img id="piece-detail-main-img" src="' + photos[0] + '" alt="' + piece.titre[state.lang] + '" />' +
+        '<span class="badge badge-sale">' + piece.etat[state.lang] + '</span>' +
+        (photos.length > 1 ? '<span class="badge" style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;">📷 ' + photos.length + ' photos — cliquez sur une miniature</span>' : '') +
+        '</div>';
+      if (photos.length > 1) {
+        html += '<div class="thumbnails">';
+        for (var i = 0; i < photos.length; i++) {
+          html += '<button type="button" class="thumb-btn ' + (i === 0 ? "active" : "") + '" data-pthumb="' + photos[i] + '">' +
+            '<img src="' + photos[i] + '" alt="Angle ' + (i + 1) + '" /></button>';
+        }
+        html += '</div><p style="font-size:.85rem;color:var(--text-muted);margin-top:.4rem;">' + (isFr ? "Cliquez sur une miniature pour voir la pièce sous un autre angle." : "Click a thumbnail to view the part from another angle.") + '</p>';
+      } else {
+        html += '<p style="font-size:.85rem;color:var(--text-muted);margin-top:.4rem;">' + (isFr ? "Une seule photo pour cette pièce — ajoutez-en d’autres dans l’admin (glisser-déposer) pour montrer les différents angles." : "Only one photo for this part — add more in the admin (drag & drop) to show different angles.") + '</p>';
+      }
+      html += '</div><div><div class="card-meta">' + piece.marque + ' • ' + tCat(piece.categorie) + '</div>' +
+        '<h1 style="font-size: 2rem; line-height: 1.2; margin-bottom: 0.75rem;">' + piece.titre[state.lang] + '</h1>' +
+        '<div class="detail-sale-price">' + piece.prix + ' €</div>' +
+        '<p style="color: var(--text-muted);">' + (isFr ? "Modèle(s) :" : "Fits:") + ' ' + piece.compatibleAvec + '</p>' +
+        '<div class="specs-box"><h3>' + (isFr ? "Détails" : "Details") + '</h3>' +
+        '<div class="spec-row"><span>' + (isFr ? "État" : "Condition") + '</span><span>' + piece.etat[state.lang] + '</span></div>' +
+        '<div class="spec-row"><span>' + (isFr ? "Port France" : "Shipping France") + '</span><span>' + piece.portFrance + ' €</span></div>' +
+        '<div class="spec-row"><span>' + (isFr ? "Port Étranger" : "Shipping International") + '</span><span>' + piece.portEtranger + ' €</span></div>' +
+        '<div class="spec-row"><span>' + (isFr ? "Photos" : "Photos") + '</span><span>' + photos.length + '</span></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;">' +
+        '<button type="button" class="btn btn-primary" data-buypiece="' + piece.id + '">' + (isFr ? "Acheter — " : "Buy now — ") + piece.prix + ' €</button>' +
+        '<button type="button" class="btn btn-secondary" id="btn-piece-contact">' + (isFr ? "Poser une question" : "Ask a question") + '</button>' +
+        '</div></div></div></div>';
+      root.innerHTML = html;
+      document.getElementById("btn-back-piece-detail").addEventListener("click", function() { navigate("pieces"); });
+      var pThumbs = root.querySelectorAll("[data-pthumb]");
+      for (var tt = 0; tt < pThumbs.length; tt++) {
+        (function(btn) {
+          btn.addEventListener("click", function() {
+            document.getElementById("piece-detail-main-img").src = btn.getAttribute("data-pthumb");
+            for (var j = 0; j < pThumbs.length; j++) pThumbs[j].classList.remove("active");
+            btn.classList.add("active");
+          });
+        })(pThumbs[tt]);
+      }
+      var cBtn = document.getElementById("btn-piece-contact");
+      if (cBtn) cBtn.addEventListener("click", function() { navigate("contact", { contactSubject: "Pièce [" + piece.marque + "] : " + piece.titre.fr }); });
     }
 
     function renderCheckout() {
@@ -1091,7 +1153,7 @@
 
         '<aside class="checkout-box"><h3>' + (isFr ? "Récapitulatif" : "Order Summary") + '</h3>' +
         '<div style="display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">' +
-        '<img src="' + piece.imagePrincipale + '" alt="' + piece.titre[state.lang] + '" style="width: 74px; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);" />' +
+        '<img id="checkout-main-img" src="' + piece.imagePrincipale + '" alt="' + piece.titre[state.lang] + '" style="width: 74px; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);" />' +
         '<div><div class="card-meta" style="margin-bottom: 0.15rem;">' + piece.marque + ' • ' + piece.etat[state.lang] + '</div><strong style="font-size: 0.95rem;">' + piece.titre[state.lang] + '</strong></div></div>' +
         '<div class="summary-line"><span style="color: var(--text-muted);">' + (isFr ? "Prix de la pièce" : "Part price") + '</span><strong>' + piece.prix + ' €</strong></div>' +
         '<div class="summary-line"><span style="color: var(--text-muted);" id="sum-ship-label">' + (isFr ? "Frais de port (France)" : "Shipping (France)") + '</span><strong id="sum-ship-txt">' + piece.portFrance + ' €</strong></div>' +
@@ -1312,13 +1374,14 @@
       if (state.view === "collection") renderCollection();
       else if (state.view === "motos-vente") renderMotosVente();
       else if (state.view === "pieces") renderPieces();
+      else if (state.view === "piece-detail") renderPieceDetail();
       else if (state.view === "checkout") renderCheckout();
       else if (state.view === "detail") renderDetail();
       else if (state.view === "contact") renderContact();
     }
 
     root.addEventListener("click", function(e) {
-      var target = e.target.closest("[data-brand], [data-quickbrand], [data-openmoto], [data-pbrand], [data-pcat], [data-buypiece]");
+      var target = e.target.closest("[data-brand], [data-quickbrand], [data-openmoto], [data-openpiece], [data-pbrand], [data-pcat], [data-buypiece]");
       if (!target) return;
 
       if (target.hasAttribute("data-brand") || target.hasAttribute("data-quickbrand")) {
@@ -1327,6 +1390,8 @@
         else if (state.view === "motos-vente") renderMotosVente();
       } else if (target.hasAttribute("data-openmoto")) {
         navigate("detail", { selectedMotoId: target.getAttribute("data-openmoto") });
+      } else if (target.hasAttribute("data-openpiece")) {
+        navigate("piece-detail", { selectedPieceId: target.getAttribute("data-openpiece") });
       } else if (target.hasAttribute("data-pbrand")) {
         state.pieceBrandFilter = target.getAttribute("data-pbrand");
         renderPieces();
